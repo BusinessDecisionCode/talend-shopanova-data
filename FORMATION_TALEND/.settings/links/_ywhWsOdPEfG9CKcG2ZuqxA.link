@@ -39,10 +39,17 @@
     "repoId" : "_3QD1IOf0EfGg4sIWotV6ig",
     "parameterList" : [ {
       "id" : "_53MNcegKEfGg4sIWotV6ig",
-      "name" : "DirectoryFileSicar"
+      "name" : "dir_sicar_input"
     }, {
       "id" : "_RWOlUOi8EfGg4sIWotV6ig",
-      "name" : "DirectoryFileSicarArchive"
+      "name" : "dir_sicar_archive"
+    } ]
+  }, {
+    "contextName" : "Default",
+    "repoId" : "_MOUjQOivEfGg4sIWotV6ig",
+    "parameterList" : [ {
+      "id" : "_ZDhFkOz4EfGg4sIWotV6ig",
+      "name" : "FileDirectory"
     } ]
   } ]
 }

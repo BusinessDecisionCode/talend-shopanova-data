@@ -2,50 +2,70 @@
   "itemId" : "_nGXgwOjQEfGg4sIWotV6ig",
   "contextList" : [ {
     "contextName" : "Default",
-    "repoId" : "_4fr0sOgaEfGg4sIWotV6ig",
+    "repoId" : "_CZUzUOz9EfGg4sIWotV6ig",
     "parameterList" : [ {
-      "id" : "_4gOnQegaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_warehouse"
+      "id" : "_CZoVVuz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_jdbcUrlSuffix"
     }, {
-      "id" : "_4gOnQugaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_dbSchema"
+      "id" : "_CZoVVOz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_dbSchema"
     }, {
-      "id" : "_4gOnQ-gaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_database"
+      "id" : "_CZoVWez9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_password"
     }, {
-      "id" : "_4gOnROgaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_jdbcParameters"
+      "id" : "_CZoVVez9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_database"
     }, {
-      "id" : "_4gOnRegaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_account"
+      "id" : "_CZoVU-z9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_warehouse"
     }, {
-      "id" : "_4gOnRugaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_userId"
+      "id" : "_CZoVUez9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_account"
     }, {
-      "id" : "_4gOnR-gaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_password"
+      "id" : "_CZoVUuz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_role"
     }, {
-      "id" : "_4gOnSOgaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_loginTimeout"
+      "id" : "_CZoVV-z9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_userId"
     }, {
-      "id" : "_4gOnSegaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_role"
+      "id" : "_CZoVWOz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_jdbcParameters"
     }, {
-      "id" : "_4gOnSugaEfGg4sIWotV6ig",
-      "name" : "DB_SNOW_ODS_jdbcUrlSuffix"
+      "id" : "_CZoVWuz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_loginTimeout"
     } ]
   }, {
     "contextName" : "Default",
     "repoId" : "_3QD1IOf0EfGg4sIWotV6ig",
     "parameterList" : [ {
       "id" : "_53MNcegKEfGg4sIWotV6ig",
-      "name" : "DirectoryFileSicar"
+      "name" : "dir_sicar_input"
+    }, {
+      "id" : "_U0a1oOz9EfGg4sIWotV6ig",
+      "name" : "dir_sicar_error"
     }, {
       "id" : "_RWOlUOi8EfGg4sIWotV6ig",
-      "name" : "DirectoryFileSicarArchive"
+      "name" : "dir_sicar_archive"
+    } ]
+  }, {
+    "contextName" : "Default",
+    "repoId" : "_2eDpQOz-EfGg4sIWotV6ig",
+    "parameterList" : [ {
+      "id" : "_GYtvIOz_EfGg4sIWotV6ig",
+      "name" : "dir_logs"
     }, {
-      "id" : "_Lqj2cOjREfGg4sIWotV6ig",
-      "name" : "stage_folder"
+      "id" : "_GYtvIuz_EfGg4sIWotV6ig",
+      "name" : "dir_stage"
+    }, {
+      "id" : "_GYtvIez_EfGg4sIWotV6ig",
+      "name" : "dir_temp"
+    } ]
+  }, {
+    "contextName" : "Default",
+    "repoId" : "_MOUjQOivEfGg4sIWotV6ig",
+    "parameterList" : [ {
+      "id" : "_ZDhFkOz4EfGg4sIWotV6ig",
+      "name" : "dir_context"
     } ]
   } ]
 }
