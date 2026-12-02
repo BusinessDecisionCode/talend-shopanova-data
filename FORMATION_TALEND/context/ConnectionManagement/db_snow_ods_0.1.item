@@ -3,11 +3,11 @@
   <contextParameter xmi:id="_CZoVUez9EfGg4sIWotV6ig" comment="" name="db_snow_ods_account" prompt="db_snow_ods_account?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
   <contextParameter xmi:id="_CZoVUuz9EfGg4sIWotV6ig" comment="" name="db_snow_ods_role" prompt="db_snow_ods_role?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
   <contextParameter xmi:id="_CZoVU-z9EfGg4sIWotV6ig" comment="" name="db_snow_ods_warehouse" prompt="db_snow_ods_warehouse?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
-  <contextParameter xmi:id="_CZoVVOz9EfGg4sIWotV6ig" comment="" name="db_snow_ods_dbSchema" prompt="db_snow_ods_dbSchema?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+  <contextParameter xmi:id="_CZoVVOz9EfGg4sIWotV6ig" comment="" name="db_snow_ods_dbschema" prompt="db_snow_ods_dbschema?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
   <contextParameter xmi:id="_CZoVVez9EfGg4sIWotV6ig" comment="" name="db_snow_ods_database" prompt="db_snow_ods_database?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
-  <contextParameter xmi:id="_CZoVVuz9EfGg4sIWotV6ig" comment="" name="db_snow_ods_jdbcUrlSuffix" prompt="db_snow_ods_jdbcUrlSuffix?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+  <contextParameter xmi:id="_CZoVVuz9EfGg4sIWotV6ig" comment="" name="db_snow_ods_jdbcurlsuffix" prompt="db_snow_ods_jdbcurlsuffix?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
   <contextParameter xmi:id="_CZoVV-z9EfGg4sIWotV6ig" comment="" name="db_snow_ods_userId" prompt="db_snow_ods_userId?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
-  <contextParameter xmi:id="_CZoVWOz9EfGg4sIWotV6ig" comment="" name="db_snow_ods_jdbcParameters" prompt="db_snow_ods_jdbcParameters?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+  <contextParameter xmi:id="_CZoVWOz9EfGg4sIWotV6ig" comment="" name="db_snow_ods_jdbcparameters" prompt="db_snow_ods_jdbcparameters?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
   <contextParameter xmi:id="_CZoVWez9EfGg4sIWotV6ig" comment="" name="db_snow_ods_password" prompt="db_snow_ods_password?" promptNeeded="false" repositoryContextId="built-in" type="id_Password" value=""/>
-  <contextParameter xmi:id="_CZoVWuz9EfGg4sIWotV6ig" comment="" name="db_snow_ods_loginTimeout" prompt="db_snow_ods_loginTimeout?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
+  <contextParameter xmi:id="_CZoVWuz9EfGg4sIWotV6ig" comment="" name="db_snow_ods_logintimeout" prompt="db_snow_ods_logintimeout?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value=""/>
 </talendfile:ContextType>

@@ -67,7 +67,7 @@
         "show" : true,
         "field" : "DIRECTORY",
         "name" : "FILE_PATH",
-        "value" : "\"C:/talend-conf/log\"",
+        "value" : "context.dir_logs",
         "contextMode" : false
       }, {
         "show" : true,
