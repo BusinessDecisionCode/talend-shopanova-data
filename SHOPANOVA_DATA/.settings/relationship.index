@@ -1,20 +1,5 @@
 [ {
   "baseItem" : {
-    "id" : "_1SpTgPI3EfGRTLbzZA6N_w",
-    "version" : "0.1",
-    "type" : "job"
-  },
-  "relatedItems" : [ {
-    "id" : "built-in",
-    "version" : "Latest",
-    "type" : "context"
-  }, {
-    "id" : "_MOUjQOivEfGg4sIWotV6ig",
-    "version" : "Latest",
-    "type" : "joblet"
-  } ]
-}, {
-  "baseItem" : {
     "id" : "_dE-OkPI3EfGRTLbzZA6N_w",
     "version" : "0.1",
     "type" : "job"
@@ -27,21 +12,6 @@
     "id" : "SHOPANOVA_DATA:_phsEYPIrEfGRTLbzZA6N_w",
     "version" : "Latest",
     "type" : "job"
-  } ]
-}, {
-  "baseItem" : {
-    "id" : "_hbos0PI3EfGRTLbzZA6N_w",
-    "version" : "0.1",
-    "type" : "job"
-  },
-  "relatedItems" : [ {
-    "id" : "built-in",
-    "version" : "Latest",
-    "type" : "context"
-  }, {
-    "id" : "_MOUjQOivEfGg4sIWotV6ig",
-    "version" : "Latest",
-    "type" : "joblet"
   } ]
 }, {
   "baseItem" : {
@@ -166,29 +136,6 @@
     "id" : "_qjMv8OdPEfG9CKcG2ZuqxA - metadata",
     "version" : "Latest",
     "type" : "schema"
-  } ]
-}, {
-  "baseItem" : {
-    "id" : "_phsEYPIrEfGRTLbzZA6N_w",
-    "version" : "0.1",
-    "type" : "job"
-  },
-  "relatedItems" : [ {
-    "id" : "_N6TuUPJPEfGRTLbzZA6N_w",
-    "version" : "Latest",
-    "type" : "context"
-  }, {
-    "id" : "built-in",
-    "version" : "Latest",
-    "type" : "context"
-  }, {
-    "id" : "_MOUjQOivEfGg4sIWotV6ig",
-    "version" : "Latest",
-    "type" : "joblet"
-  }, {
-    "id" : "_LATbUPJPEfGRTLbzZA6N_w",
-    "version" : "Latest",
-    "type" : "property"
   } ]
 }, {
   "baseItem" : {
