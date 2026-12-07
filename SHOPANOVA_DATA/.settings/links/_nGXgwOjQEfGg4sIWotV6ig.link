@@ -60,12 +60,5 @@
       "id" : "_GYtvIez_EfGg4sIWotV6ig",
       "name" : "dir_temp"
     } ]
-  }, {
-    "contextName" : "Default",
-    "repoId" : "_MOUjQOivEfGg4sIWotV6ig",
-    "parameterList" : [ {
-      "id" : "_ZDhFkOz4EfGg4sIWotV6ig",
-      "name" : "dir_context"
-    } ]
   } ]
 }
