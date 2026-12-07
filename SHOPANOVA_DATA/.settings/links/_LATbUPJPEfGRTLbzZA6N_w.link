@@ -1,0 +1,38 @@
+{
+  "itemId" : "_LATbUPJPEfGRTLbzZA6N_w",
+  "contextList" : [ {
+    "contextName" : "Default",
+    "repoId" : "_N6TuUPJPEfGRTLbzZA6N_w",
+    "parameterList" : [ {
+      "id" : "_N6tW8fJPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_password"
+    }, {
+      "id" : "_N6tW8vJPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_role"
+    }, {
+      "id" : "_N6tW8_JPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_dbSchema"
+    }, {
+      "id" : "_N6tW9PJPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_warehouse"
+    }, {
+      "id" : "_N6tW9fJPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_userId"
+    }, {
+      "id" : "_N6tW9vJPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_jdbcParameters"
+    }, {
+      "id" : "_N6tW9_JPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_database"
+    }, {
+      "id" : "_N6tW-PJPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_loginTimeout"
+    }, {
+      "id" : "_N6tW-fJPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_account"
+    }, {
+      "id" : "_N6tW-vJPEfGRTLbzZA6N_w",
+      "name" : "db_snow_shopnova_bronze_jdbcUrlSuffix"
+    } ]
+  } ]
+}
