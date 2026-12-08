@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ProcessType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMapper="http://www.talend.org/mapper" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" defaultContext="DEV">
+  <context confirmationNeeded="false" name="DEV">
+    <contextParameter comment="" name="fichier_contexte" prompt="fichier_contexte?" promptNeeded="false" type="id_String" value="C:/formation/shopnova/contexte_DEV.properties"/>
+    <contextParameter comment="" name="dossier_sources" prompt="dossier_sources?" promptNeeded="false" type="id_String" value="C:/formation/shopnova/projet/ShopNova_projet_donnees"/>
+    <contextParameter comment="" name="sf_account" prompt="sf_account?" promptNeeded="false" type="id_String" value=""/>
+    <contextParameter comment="" name="sf_user" prompt="sf_user?" promptNeeded="false" type="id_String" value=""/>
+    <contextParameter comment="" name="sf_password" prompt="sf_password?" promptNeeded="false" type="id_Password" value=""/>
+    <contextParameter comment="" name="sf_role" prompt="sf_role?" promptNeeded="false" type="id_String" value=""/>
+    <contextParameter comment="" name="sf_warehouse" prompt="sf_warehouse?" promptNeeded="false" type="id_String" value="WH_PROJET"/>
+    <contextParameter comment="" name="sf_database" prompt="sf_database?" promptNeeded="false" type="id_String" value=""/>
+    <contextParameter comment="" name="sf_schema" prompt="sf_schema?" promptNeeded="false" type="id_String" value="BRONZE"/>
+    <contextParameter comment="" name="env" prompt="env?" promptNeeded="false" type="id_String" value="DEV"/>
+    <contextParameter comment="" name="execution_id" prompt="execution_id?" promptNeeded="false" type="id_Long" value="0"/>
+  </context>
+  <parameters>
+    <elementParameter field="TEXT" name="JOB_RUN_VM_ARGUMENTS" value=" -Xms256M -Xmx2048M"/>
+    <elementParameter field="CHECK" name="JOB_RUN_VM_ARGUMENTS_OPTION" value="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="0"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_Y" value="0"/>
+    <elementParameter field="CHECK" name="MULTI_THREAD_EXECATION" value="false"/>
+    <elementParameter field="CHECK" name="IMPLICIT_TCONTEXTLOAD" value="false"/>
+  </parameters>
+  <node componentName="tPrejob" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="64">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPrejob_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+  </node>
+  <node componentName="tFileInputDelimited" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="224" posY="64">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileInputDelimited_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="contexte_DEV.properties"/>
+    <elementParameter field="FILE" name="FILENAME" value="context.fichier_contexte"/>
+    <elementParameter field="TEXT" name="ROWSEPARATOR" value='"\n"'/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value='"="'/>
+    <elementParameter field="TEXT" name="HEADER" value="0"/>
+    <elementParameter field="TEXT" name="FOOTER" value="0"/>
+    <elementParameter field="TEXT" name="LIMIT" value=""/>
+    <elementParameter field="CHECK" name="REMOVE_EMPTY_ROW" value="true"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value='"UTF-8"'/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="UTF-8"/>
+    <metadata connector="FLOW" name="tFileInputDelimited_1">
+      <column key="false" length="-1" name="key" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="value" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tContextLoad" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="404" posY="64">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tContextLoad_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="CLOSED_LIST" name="LOAD_NEW_VARIABLE" value="Warning"/>
+    <elementParameter field="CLOSED_LIST" name="NOT_LOAD_OLD_VARIABLE" value="Warning"/>
+    <elementParameter field="CHECK" name="PRINT_OPERATIONS" value="false"/>
+    <elementParameter field="CHECK" name="DISABLE_ERROR" value="false"/>
+    <elementParameter field="CHECK" name="DISABLE_WARNINGS" value="true"/>
+    <metadata connector="FLOW" name="tContextLoad_1">
+      <column key="false" length="-1" name="key" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="value" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tSnowflakeConnection" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="192">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeConnection_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="Snowflake SILVER"/>
+    <elementParameter field="TEXT" name="connection.account" value="context.sf_account"/>
+    <elementParameter field="TEXT" name="connection.userPassword.userId" value="context.sf_user"/>
+    <elementParameter field="TEXT" name="connection.warehouse" value="context.sf_warehouse"/>
+    <elementParameter field="TEXT" name="connection.db" value="context.sf_database"/>
+    <elementParameter field="TEXT" name="connection.schemaName" value='"SILVER"'/>
+    <elementParameter field="TEXT" name="connection.role" value="context.sf_role"/>
+  </node>
+  <node componentName="tSnowflakeRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="320">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeRow_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="TRUNCATE SILVER.COUTS_LOGISTIQUES"/>
+    <elementParameter field="COMPONENT_LIST" name="connection.referencedComponent.componentInstanceId" value="tSnowflakeConnection_1"/>
+    <elementParameter field="CLOSED_LIST" name="connection.referencedComponent.referenceType" value="COMPONENT_INSTANCE"/>
+    <elementParameter field="MEMO_SQL" name="query" value='"TRUNCATE TABLE SILVER.COUTS_LOGISTIQUES"'/>
+  </node>
+  <node componentName="tSnowflakeInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="448">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeInput_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="BRONZE.COUTS_LOGISTIQUES"/>
+    <elementParameter field="COMPONENT_LIST" name="connection.referencedComponent.componentInstanceId" value="tSnowflakeConnection_1"/>
+    <elementParameter field="CLOSED_LIST" name="connection.referencedComponent.referenceType" value="COMPONENT_INSTANCE"/>
+    <elementParameter field="CHECK" name="manualQuery" value="true"/>
+    <elementParameter field="MEMO_SQL" name="query" value='"SELECT produit_id, trimestre, cout_logistique_unitaire, fichier_source FROM BRONZE.COUTS_LOGISTIQUES"'/>
+    <metadata connector="MAIN" name="tSnowflakeInput_1">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="trimestre" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="cout_logistique_unitaire" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="fichier_source" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="256" posY="448">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="typer (virgule décimale)"/>
+    <metadata connector="FLOW" name="out_typees">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="trimestre" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="cout_brut" nullable="true" pattern="" precision="-1" sourceType="" type="id_BigDecimal" usefulColumn="true"/>
+      <column key="false" length="-1" name="fichier_source" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="false"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="false">
+      </varTables>
+      <outputTables sizeState="INTERMEDIATE" name="out_typees">
+        <mapperTableEntries name="produit_id" expression='row1.produit_id != null &amp;&amp; row1.produit_id.trim().matches("\\d+") ? Long.valueOf(row1.produit_id.trim()) : null' type="id_Long" nullable="true"/>
+        <mapperTableEntries name="trimestre" expression="row1.trimestre == null ? null : row1.trimestre.trim()" type="id_String" nullable="true"/>
+        <mapperTableEntries name="cout_brut" expression='row1.cout_logistique_unitaire != null &amp;&amp; row1.cout_logistique_unitaire.trim().replace(",", ".").matches("-?\\d+(\\.\\d+)?") ? new java.math.BigDecimal(row1.cout_logistique_unitaire.trim().replace(",", ".")) : null' type="id_BigDecimal" nullable="true"/>
+        <mapperTableEntries name="fichier_source" expression="row1.fichier_source" type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row1" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="produit_id" type="id_String" nullable="true"/>
+        <mapperTableEntries name="trimestre" type="id_String" nullable="true"/>
+        <mapperTableEntries name="cout_logistique_unitaire" type="id_String" nullable="true"/>
+        <mapperTableEntries name="fichier_source" type="id_String" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tHashOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="480" posY="448">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHashOutput_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="coûts typés"/>
+    <elementParameter field="CHECK" name="APPEND" value="false"/>
+    <metadata connector="FLOW" name="tHashOutput_1">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="trimestre" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="cout_brut" nullable="true" pattern="" precision="-1" sourceType="" type="id_BigDecimal" usefulColumn="true"/>
+      <column key="false" length="-1" name="fichier_source" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tHashInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="576">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHashInput_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="coûts"/>
+    <elementParameter field="COMPONENT_LIST" name="LINK_WITH" value="tHashOutput_1"/>
+    <metadata connector="FLOW" name="tHashInput_1">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="trimestre" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="cout_brut" nullable="true" pattern="" precision="-1" sourceType="" type="id_BigDecimal" usefulColumn="true"/>
+      <column key="false" length="-1" name="fichier_source" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tAggregateRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="256" posY="576">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tAggregateRow_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="liste des coûts par produit"/>
+    <elementParameter field="TABLE" name="GROUPBYS">
+      <elementValue elementRef="OUTPUT_COLUMN" value="produit_id"/>
+      <elementValue elementRef="INPUT_COLUMN" value="produit_id"/>
+    </elementParameter>
+    <elementParameter field="TABLE" name="OPERATIONS">
+      <elementValue elementRef="OUTPUT_COLUMN" value="couts"/>
+      <elementValue elementRef="FUNCTION" value="list"/>
+      <elementValue elementRef="INPUT_COLUMN" value="cout_brut"/>
+      <elementValue elementRef="IGNORE_NULL" value="false"/>
+    </elementParameter>
+    <elementParameter field="TEXT" name="LIST_DELIMITER" value='";"'/>
+    <metadata connector="FLOW" name="tAggregateRow_1">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="couts" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tJavaRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="448" posY="576">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tJavaRow_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="médiane"/>
+    <elementParameter field="MEMO_JAVA" name="CODE" value='// médiane des coûts du produit (même règle que MEDIAN en SQL)&#10;output_row.produit_id = input_row.produit_id;&#10;String[] t = input_row.couts == null ? new String[0] : input_row.couts.split(";");&#10;double[] v = new double[t.length];&#10;for (int k = 0; k &lt; t.length; k++) v[k] = Double.parseDouble(t[k].trim());&#10;java.util.Arrays.sort(v);&#10;int n = v.length;&#10;output_row.mediane = n == 0 ? null : (n % 2 == 1 ? v[n / 2] : (v[n / 2 - 1] + v[n / 2]) / 2.0);'/>
+    <metadata connector="FLOW" name="tJavaRow_1">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="mediane" nullable="true" pattern="" precision="-1" sourceType="" type="id_Double" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tHashOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="640" posY="576">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHashOutput_2"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="médianes"/>
+    <elementParameter field="CHECK" name="APPEND" value="false"/>
+    <metadata connector="FLOW" name="tHashOutput_2">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="mediane" nullable="true" pattern="" precision="-1" sourceType="" type="id_Double" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tHashInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="736">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHashInput_2"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="coûts"/>
+    <elementParameter field="COMPONENT_LIST" name="LINK_WITH" value="tHashOutput_1"/>
+    <metadata connector="FLOW" name="tHashInput_2">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="trimestre" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="cout_brut" nullable="true" pattern="" precision="-1" sourceType="" type="id_BigDecimal" usefulColumn="true"/>
+      <column key="false" length="-1" name="fichier_source" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tHashInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="832">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHashInput_3"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="médianes (lookup)"/>
+    <elementParameter field="COMPONENT_LIST" name="LINK_WITH" value="tHashOutput_2"/>
+    <metadata connector="FLOW" name="tHashInput_3">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="mediane" nullable="true" pattern="" precision="-1" sourceType="" type="id_Double" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="256" posY="736">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_2"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="dates du trimestre, correction"/>
+    <metadata connector="FLOW" name="out_couts">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="trimestre" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="date_debut" nullable="true" pattern='"yyyy-MM-dd"' precision="-1" sourceType="" type="id_Date" usefulColumn="true"/>
+      <column key="false" length="-1" name="date_fin" nullable="true" pattern='"yyyy-MM-dd"' precision="-1" sourceType="" type="id_Date" usefulColumn="true"/>
+      <column key="false" length="-1" name="cout_logistique" nullable="true" pattern="" precision="-1" sourceType="" type="id_BigDecimal" usefulColumn="true"/>
+      <column key="false" length="-1" name="corrige" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="fichier_source" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="maj_le" nullable="true" pattern='"yyyy-MM-dd HH:mm:ss"' precision="-1" sourceType="" type="id_Date" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="false"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="false">
+        <mapperTableEntries name="an" expression="row_c.trimestre == null ? null : Integer.valueOf(row_c.trimestre.substring(0, 4))" type="id_Integer" nullable="true"/>
+        <mapperTableEntries name="t" expression="row_c.trimestre == null ? null : Integer.valueOf(row_c.trimestre.substring(row_c.trimestre.length() - 1))" type="id_Integer" nullable="true"/>
+        <mapperTableEntries name="debut" expression='Var.an == null ? null : TalendDate.parseDate("yyyy-M-d", Var.an + "-" + ((Var.t - 1) * 3 + 1) + "-1")' type="id_Date" nullable="true"/>
+        <mapperTableEntries name="corrige" expression="row_c.cout_brut != null &amp;&amp; row_m.mediane != null &amp;&amp; row_c.cout_brut.doubleValue() &gt; 20 * row_m.mediane" type="id_Boolean" nullable="true"/>
+      </varTables>
+      <outputTables sizeState="INTERMEDIATE" name="out_couts">
+        <mapperTableEntries name="produit_id" expression="row_c.produit_id" type="id_Long" nullable="true"/>
+        <mapperTableEntries name="trimestre" expression="row_c.trimestre" type="id_String" nullable="true"/>
+        <mapperTableEntries name="date_debut" expression="Var.debut" type="id_Date" nullable="true"/>
+        <mapperTableEntries name="date_fin" expression='Var.debut == null ? null : TalendDate.getLastDayOfMonth(TalendDate.addDate(Var.debut, 2, "MM"))' type="id_Date" nullable="true"/>
+        <mapperTableEntries name="cout_logistique" expression="Var.corrige ? row_c.cout_brut.divide(new java.math.BigDecimal(100)).setScale(2, java.math.RoundingMode.HALF_UP) : row_c.cout_brut" type="id_BigDecimal" nullable="true"/>
+        <mapperTableEntries name="corrige" expression="Var.corrige" type="id_Boolean" nullable="true"/>
+        <mapperTableEntries name="fichier_source" expression="row_c.fichier_source" type="id_String" nullable="true"/>
+        <mapperTableEntries name="maj_le" expression="TalendDate.getCurrentDate()" type="id_Date" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row_c" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="produit_id" type="id_Long" nullable="true"/>
+        <mapperTableEntries name="trimestre" type="id_String" nullable="true"/>
+        <mapperTableEntries name="cout_brut" type="id_BigDecimal" nullable="true"/>
+        <mapperTableEntries name="fichier_source" type="id_String" nullable="true"/>
+      </inputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row_m" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="produit_id" expression="row_c.produit_id" type="id_Long" nullable="true"/>
+        <mapperTableEntries name="mediane" type="id_Double" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tSnowflakeOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="480" posY="736">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeOutput_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="SILVER.COUTS_LOGISTIQUES"/>
+    <elementParameter field="COMPONENT_LIST" name="connection.referencedComponent.componentInstanceId" value="tSnowflakeConnection_1"/>
+    <elementParameter field="CLOSED_LIST" name="connection.referencedComponent.referenceType" value="COMPONENT_INSTANCE"/>
+    <elementParameter field="TEXT" name="table.tableName" value='"COUTS_LOGISTIQUES"'/>
+    <elementParameter field="CLOSED_LIST" name="outputAction" value="INSERT"/>
+    <elementParameter field="CHECK" name="convertColumnsAndTableToUppercase" value="true"/>
+    <metadata connector="FLOW" name="tSnowflakeOutput_1">
+      <column key="false" length="-1" name="produit_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="trimestre" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="date_debut" nullable="true" pattern='"yyyy-MM-dd"' precision="-1" sourceType="" type="id_Date" usefulColumn="true"/>
+      <column key="false" length="-1" name="date_fin" nullable="true" pattern='"yyyy-MM-dd"' precision="-1" sourceType="" type="id_Date" usefulColumn="true"/>
+      <column key="false" length="-1" name="cout_logistique" nullable="true" pattern="" precision="-1" sourceType="" type="id_BigDecimal" usefulColumn="true"/>
+      <column key="false" length="-1" name="corrige" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="fichier_source" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="maj_le" nullable="true" pattern='"yyyy-MM-dd HH:mm:ss"' precision="-1" sourceType="" type="id_Date" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tPostjob" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="960">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPostjob_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+  </node>
+  <node componentName="tJava" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="224" posY="960">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tJava_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="bilan"/>
+    <elementParameter field="MEMO_JAVA" name="CODE" value='System.out.println("[J_38_SILVER_COUTS_LOGISTIQUES] lignes silver : " + globalMap.get("tSnowflakeOutput_1_NB_LINE"));'/>
+  </node>
+  <node componentName="tSnowflakeClose" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="384" posY="960">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeClose_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="COMPONENT_LIST" name="connection.referencedComponent.componentInstanceId" value="tSnowflakeConnection_1"/>
+    <elementParameter field="CLOSED_LIST" name="connection.referencedComponent.referenceType" value="COMPONENT_INSTANCE"/>
+  </node>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="4" metaname="tPrejob_1" offsetLabelX="0" offsetLabelY="0" source="tPrejob_1" target="tFileInputDelimited_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="COMPONENT_OK_1"/>
+  </connection>
+  <connection connectorName="FLOW" label="row_ctx" lineStyle="0" metaname="tFileInputDelimited_1" offsetLabelX="0" offsetLabelY="0" source="tFileInputDelimited_1" target="tContextLoad_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row_ctx"/>
+  </connection>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="2" metaname="tFileInputDelimited_1" offsetLabelX="0" offsetLabelY="0" source="tFileInputDelimited_1" target="tSnowflakeConnection_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="SUBJOB_OK_3"/>
+  </connection>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="2" metaname="tSnowflakeConnection_1" offsetLabelX="0" offsetLabelY="0" source="tSnowflakeConnection_1" target="tSnowflakeRow_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="SUBJOB_OK_4"/>
+  </connection>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="2" metaname="tSnowflakeRow_1" offsetLabelX="0" offsetLabelY="0" source="tSnowflakeRow_1" target="tSnowflakeInput_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="SUBJOB_OK_5"/>
+  </connection>
+  <connection connectorName="MAIN" label="row1" lineStyle="0" metaname="tSnowflakeInput_1" offsetLabelX="0" offsetLabelY="0" source="tSnowflakeInput_1" target="tMap_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row1"/>
+  </connection>
+  <connection connectorName="FLOW" label="out_typees" lineStyle="0" metaname="out_typees" offsetLabelX="0" offsetLabelY="0" source="tMap_1" target="tHashOutput_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="out_typees"/>
+  </connection>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="2" metaname="tSnowflakeInput_1" offsetLabelX="0" offsetLabelY="0" source="tSnowflakeInput_1" target="tHashInput_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="SUBJOB_OK_8"/>
+  </connection>
+  <connection connectorName="FLOW" label="row_couts" lineStyle="0" metaname="tHashInput_1" offsetLabelX="0" offsetLabelY="0" source="tHashInput_1" target="tAggregateRow_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row_couts"/>
+  </connection>
+  <connection connectorName="FLOW" label="row_liste" lineStyle="0" metaname="tAggregateRow_1" offsetLabelX="0" offsetLabelY="0" source="tAggregateRow_1" target="tJavaRow_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row_liste"/>
+  </connection>
+  <connection connectorName="FLOW" label="row_mediane" lineStyle="0" metaname="tJavaRow_1" offsetLabelX="0" offsetLabelY="0" source="tJavaRow_1" target="tHashOutput_2">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row_mediane"/>
+  </connection>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="2" metaname="tHashInput_1" offsetLabelX="0" offsetLabelY="0" source="tHashInput_1" target="tHashInput_2">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="SUBJOB_OK_12"/>
+  </connection>
+  <connection connectorName="FLOW" label="row_c" lineStyle="0" metaname="tHashInput_2" offsetLabelX="0" offsetLabelY="0" source="tHashInput_2" target="tMap_2">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row_c"/>
+  </connection>
+  <connection connectorName="FLOW" label="row_m" lineStyle="8" metaname="tHashInput_3" offsetLabelX="0" offsetLabelY="0" source="tHashInput_3" target="tMap_2">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="row_m"/>
+  </connection>
+  <connection connectorName="FLOW" label="out_couts" lineStyle="0" metaname="out_couts" offsetLabelX="0" offsetLabelY="0" source="tMap_2" target="tSnowflakeOutput_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="out_couts"/>
+  </connection>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="4" metaname="tPostjob_1" offsetLabelX="0" offsetLabelY="0" source="tPostjob_1" target="tJava_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="COMPONENT_OK_16"/>
+  </connection>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="4" metaname="tJava_1" offsetLabelX="0" offsetLabelY="0" source="tJava_1" target="tSnowflakeClose_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="COMPONENT_OK_17"/>
+  </connection>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPrejob_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileInputDelimited_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeConnection_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeRow_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tSnowflakeInput_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHashInput_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tHashInput_2"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPostjob_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+</talendfile:ProcessType>
