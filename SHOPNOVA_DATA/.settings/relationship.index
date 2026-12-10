@@ -1,0 +1,166 @@
+[ {
+  "baseItem" : {
+    "id" : "_dE-OkPI3EfGRTLbzZA6N_w",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "SHOPANOVA_DATA:_hbos0PI3EfGRTLbzZA6N_w",
+    "version" : "Latest",
+    "type" : "job"
+  }, {
+    "id" : "SHOPANOVA_DATA:_phsEYPIrEfGRTLbzZA6N_w",
+    "version" : "Latest",
+    "type" : "job"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_nGXgwOjQEfGg4sIWotV6ig",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_3QD1IOf0EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_4fr0sOgaEfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_Ka4WUOgYEfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_qfMn8NnhEfGwjq-U1Sh54w",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_qjMv8OdPEfG9CKcG2ZuqxA - metadata",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_nGXgwOjQEfGg4sIWotV6ig",
+    "version" : "0.2",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_2eDpQOz-EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_3QD1IOf0EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_CZUzUOz9EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_MOUjQOivEfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_Ka4WUOgYEfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_qjMv8OdPEfG9CKcG2ZuqxA - metadata",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_nGXgwOjQEfGg4sIWotV6ig",
+    "version" : "0.3",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_2eDpQOz-EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_3QD1IOf0EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_CZUzUOz9EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_MOUjQOivEfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "joblet"
+  }, {
+    "id" : "_Ka4WUOgYEfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_qjMv8OdPEfG9CKcG2ZuqxA - metadata",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_nGXgwOjQEfGg4sIWotV6ig",
+    "version" : "0.4",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_2eDpQOz-EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_3QD1IOf0EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_CZUzUOz9EfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_MOUjQOivEfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "joblet"
+  }, {
+    "id" : "_Ka4WUOgYEfGg4sIWotV6ig",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_qjMv8OdPEfG9CKcG2ZuqxA - metadata",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_q9HDEPI3EfGRTLbzZA6N_w",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "SHOPANOVA_DATA:_hbos0PI3EfGRTLbzZA6N_w",
+    "version" : "Latest",
+    "type" : "job"
+  }, {
+    "id" : "SHOPANOVA_DATA:_phsEYPIrEfGRTLbzZA6N_w",
+    "version" : "Latest",
+    "type" : "job"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_swhhcPI3EfGRTLbzZA6N_w",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "SHOPANOVA_DATA:_hbos0PI3EfGRTLbzZA6N_w",
+    "version" : "Latest",
+    "type" : "job"
+  }, {
+    "id" : "SHOPANOVA_DATA:_phsEYPIrEfGRTLbzZA6N_w",
+    "version" : "Latest",
+    "type" : "job"
+  } ]
+} ]

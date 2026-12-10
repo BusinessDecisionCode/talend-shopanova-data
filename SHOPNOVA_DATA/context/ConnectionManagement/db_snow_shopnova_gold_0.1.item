@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ContextType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:id="_WpK74PJPEfGRTLbzZA6N_w" confirmationNeeded="false" hide="false" name="Default">
+  <contextParameter xmi:id="_WpK74fJPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_jdbcUrlSuffix" prompt="db_snow_shopnova_gold_jdbcUrlSuffix?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_WpK74vJPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_password" prompt="db_snow_shopnova_gold_password?" promptNeeded="false" repositoryContextId="" type="id_Password" value=""/>
+  <contextParameter xmi:id="_WpK74_JPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_account" prompt="db_snow_shopnova_gold_account?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_WpK75PJPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_loginTimeout" prompt="db_snow_shopnova_gold_loginTimeout?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_WpK75fJPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_role" prompt="db_snow_shopnova_gold_role?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_WpK75vJPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_database" prompt="db_snow_shopnova_gold_database?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_WpK75_JPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_userId" prompt="db_snow_shopnova_gold_userId?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_WpK76PJPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_jdbcParameters" prompt="db_snow_shopnova_gold_jdbcParameters?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_WpK76fJPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_warehouse" prompt="db_snow_shopnova_gold_warehouse?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_WpK76vJPEfGRTLbzZA6N_w" comment="" name="db_snow_shopnova_gold_dbSchema" prompt="db_snow_shopnova_gold_dbSchema?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+</talendfile:ContextType>

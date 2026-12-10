@@ -1,0 +1,64 @@
+{
+  "itemId" : "_nGXgwOjQEfGg4sIWotV6ig",
+  "contextList" : [ {
+    "contextName" : "Default",
+    "repoId" : "_CZUzUOz9EfGg4sIWotV6ig",
+    "parameterList" : [ {
+      "id" : "_CZoVVuz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_jdbcurlsuffix"
+    }, {
+      "id" : "_CZoVVOz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_dbschema"
+    }, {
+      "id" : "_CZoVWez9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_password"
+    }, {
+      "id" : "_CZoVVez9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_database"
+    }, {
+      "id" : "_CZoVU-z9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_warehouse"
+    }, {
+      "id" : "_CZoVUez9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_account"
+    }, {
+      "id" : "_CZoVUuz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_role"
+    }, {
+      "id" : "_CZoVV-z9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_userId"
+    }, {
+      "id" : "_CZoVWOz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_jdbcparameters"
+    }, {
+      "id" : "_CZoVWuz9EfGg4sIWotV6ig",
+      "name" : "db_snow_ods_logintimeout"
+    } ]
+  }, {
+    "contextName" : "Default",
+    "repoId" : "_3QD1IOf0EfGg4sIWotV6ig",
+    "parameterList" : [ {
+      "id" : "_53MNcegKEfGg4sIWotV6ig",
+      "name" : "dir_sicar_input"
+    }, {
+      "id" : "_U0a1oOz9EfGg4sIWotV6ig",
+      "name" : "dir_sicar_error"
+    }, {
+      "id" : "_RWOlUOi8EfGg4sIWotV6ig",
+      "name" : "dir_sicar_archive"
+    } ]
+  }, {
+    "contextName" : "Default",
+    "repoId" : "_2eDpQOz-EfGg4sIWotV6ig",
+    "parameterList" : [ {
+      "id" : "_GYtvIOz_EfGg4sIWotV6ig",
+      "name" : "dir_logs"
+    }, {
+      "id" : "_GYtvIuz_EfGg4sIWotV6ig",
+      "name" : "dir_stage"
+    }, {
+      "id" : "_GYtvIez_EfGg4sIWotV6ig",
+      "name" : "dir_temp"
+    } ]
+  } ]
+}
