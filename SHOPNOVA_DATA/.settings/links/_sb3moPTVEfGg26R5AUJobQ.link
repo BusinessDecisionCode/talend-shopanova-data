@@ -1,0 +1,38 @@
+{
+  "itemId" : "_sb3moPTVEfGg26R5AUJobQ",
+  "contextList" : [ {
+    "contextName" : "Default",
+    "repoId" : "_tbQnEPTVEfGg26R5AUJobQ",
+    "parameterList" : [ {
+      "id" : "_tb2c8fTVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_jdbcParameters"
+    }, {
+      "id" : "_tb2c8vTVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_password"
+    }, {
+      "id" : "_tb2c8_TVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_dbSchema"
+    }, {
+      "id" : "_tb2c9PTVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_role"
+    }, {
+      "id" : "_tb2c9fTVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_database"
+    }, {
+      "id" : "_tb2c9vTVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_jdbcUrlSuffix"
+    }, {
+      "id" : "_tb2c9_TVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_warehouse"
+    }, {
+      "id" : "_tb2c-PTVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_account"
+    }, {
+      "id" : "_tb2c-fTVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_loginTimeout"
+    }, {
+      "id" : "_tb2c-vTVEfGg26R5AUJobQ",
+      "name" : "db_snow_com_gold_userId"
+    } ]
+  } ]
+}

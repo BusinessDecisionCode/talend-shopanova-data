@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ContextType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:id="_qZthoPTVEfGg26R5AUJobQ" confirmationNeeded="false" hide="false" name="Default">
+  <contextParameter xmi:id="_qZthofTVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_jdbcUrlSuffix" prompt="db_snow_com_silver_jdbcUrlSuffix?" promptNeeded="false" repositoryContextId="" type="id_String" value=".snowflakecomputing.com"/>
+  <contextParameter xmi:id="_qZthovTVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_database" prompt="db_snow_com_silver_database?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_qZtho_TVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_account" prompt="db_snow_com_silver_account?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_qZthpPTVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_jdbcParameters" prompt="db_snow_com_silver_jdbcParameters?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_qZthpfTVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_role" prompt="db_snow_com_silver_role?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_qZthpvTVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_dbSchema" prompt="db_snow_com_silver_dbSchema?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_qZthp_TVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_warehouse" prompt="db_snow_com_silver_warehouse?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_qZthqPTVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_userId" prompt="db_snow_com_silver_userId?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_qZthqfTVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_loginTimeout" prompt="db_snow_com_silver_loginTimeout?" promptNeeded="false" repositoryContextId="" type="id_String" value="15"/>
+  <contextParameter xmi:id="_qZthqvTVEfGg26R5AUJobQ" comment="" name="db_snow_com_silver_password" prompt="db_snow_com_silver_password?" promptNeeded="false" repositoryContextId="" type="id_Password" value=""/>
+</talendfile:ContextType>

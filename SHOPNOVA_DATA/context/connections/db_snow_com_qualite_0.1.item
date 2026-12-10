@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ContextType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:id="_0QB0kPTXEfGg26R5AUJobQ" confirmationNeeded="false" hide="false" name="Default">
+  <contextParameter xmi:id="_0QB0kfTXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_jdbcParameters" prompt="db_snow_com_qualite_jdbcParameters?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_0QB0kvTXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_jdbcUrlSuffix" prompt="db_snow_com_qualite_jdbcUrlSuffix?" promptNeeded="false" repositoryContextId="" type="id_String" value=".snowflakecomputing.com"/>
+  <contextParameter xmi:id="_0QB0k_TXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_database" prompt="db_snow_com_qualite_database?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_0QB0lPTXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_account" prompt="db_snow_com_qualite_account?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_0QB0lfTXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_warehouse" prompt="db_snow_com_qualite_warehouse?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_0QB0lvTXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_userId" prompt="db_snow_com_qualite_userId?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_0QB0l_TXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_password" prompt="db_snow_com_qualite_password?" promptNeeded="false" repositoryContextId="" type="id_Password" value=""/>
+  <contextParameter xmi:id="_0QB0mPTXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_loginTimeout" prompt="db_snow_com_qualite_loginTimeout?" promptNeeded="false" repositoryContextId="" type="id_String" value="15"/>
+  <contextParameter xmi:id="_0QB0mfTXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_dbSchema" prompt="db_snow_com_qualite_dbSchema?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+  <contextParameter xmi:id="_0QB0mvTXEfGg26R5AUJobQ" comment="" name="db_snow_com_qualite_role" prompt="db_snow_com_qualite_role?" promptNeeded="false" repositoryContextId="" type="id_String" value=""/>
+</talendfile:ContextType>
