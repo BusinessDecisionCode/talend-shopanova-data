@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ProcessType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMapper="http://www.talend.org/mapper" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" defaultContext="Default" jobType="Standard">
+  <context confirmationNeeded="false" hide="false" name="Default">
+    <contextParameter comment="" name="db_snow_ods_jdbcurlsuffix" prompt="db_snow_ods_jdbcurlsuffix?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_String" value="" internalId="_6d7dc4a85e714dd5982bde"/>
+    <contextParameter comment="" name="db_snow_ods_dbschema" prompt="db_snow_ods_dbschema?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_String" value="" internalId="_823282405f6844a99fe824"/>
+    <contextParameter comment="" name="db_snow_ods_password" prompt="db_snow_ods_password?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_Password" value="" internalId="_f0ed18f3d1294260a8bc72"/>
+    <contextParameter comment="" name="db_snow_ods_database" prompt="db_snow_ods_database?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_String" value="" internalId="_d6eb7a00f03a4aa28f2dba"/>
+    <contextParameter comment="" name="db_snow_ods_warehouse" prompt="db_snow_ods_warehouse?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_String" value="" internalId="_e7e286645bad4e918d92ba"/>
+    <contextParameter comment="" name="db_snow_ods_account" prompt="db_snow_ods_account?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_String" value="" internalId="_364a481d33504f6ab62c8f"/>
+    <contextParameter comment="" name="db_snow_ods_role" prompt="db_snow_ods_role?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_String" value="" internalId="_f12561043f2140988a6edb"/>
+    <contextParameter comment="" name="db_snow_ods_userId" prompt="db_snow_ods_userId?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_String" value="" internalId="_9c0fef35960a4782a4830b"/>
+    <contextParameter comment="" name="db_snow_ods_jdbcparameters" prompt="db_snow_ods_jdbcparameters?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_String" value="" internalId="_68e75dd852e048108e5723"/>
+    <contextParameter comment="" name="db_snow_ods_logintimeout" prompt="db_snow_ods_logintimeout?" promptNeeded="false" repositoryContextId="_CZUzUOz9EfGg4sIWotV6ig" type="id_String" value="" internalId="_8ac7727996044505833b33"/>
+    <contextParameter comment="" name="dossier_sources" prompt="dossier_sources?" promptNeeded="false" type="id_String" value="C:/formation/shopnova/projet/ShopNova_projet_donnees" internalId="_0f70a579fd3d429c8d2bb3"/>
+    <contextParameter comment="" name="execution_id" prompt="execution_id?" promptNeeded="false" type="id_Long" value="0" internalId="_20a639e09406444a9f7c80"/>
+  </context>
+  <parameters>
+    <elementParameter field="TEXT" name="JOB_RUN_VM_ARGUMENTS" value=" -Xms256M -Xmx2048M"/>
+    <elementParameter field="CHECK" name="JOB_RUN_VM_ARGUMENTS_OPTION" value="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="0"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_Y" value="0"/>
+    <elementParameter field="CHECK" name="MULTI_THREAD_EXECATION" value="false"/>
+    <elementParameter field="CHECK" name="IMPLICIT_TCONTEXTLOAD" value="false"/>
+  </parameters>
+  <node componentName="tPrejob" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="64">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPrejob_1"/>
+    <elementParameter field="TEXT" name="LABEL" value="PreJob"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+  </node>
+  <node componentName="JL_LOAD_CONTEXT" componentVersion="0.1" offsetLabelX="0" offsetLabelY="0" posX="256" posY="64">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="JL_LOAD_CONTEXT_1"/>
+    <elementParameter field="TEXT" name="LABEL" value="LoadContextFile"/>
+    <elementParameter field="TEXT" name="FAMILY" value="Joblets"/>
+    <elementParameter field="CHECK" name="ACTIVATE" value="true"/>
+    <elementParameter field="CHECK" name="STARTABLE" value="true"/>
+    <elementParameter field="CHECK" name="START" value="false"/>
+    <elementParameter field="CHECK" name="SUBTREE_START" value="true"/>
+    <elementParameter field="CHECK" name="END_OF_FLOW" value="true"/>
+    <elementParameter field="CLOSED_LIST" name="PROCESS_TYPE_VERSION" value="Latest"/>
+    <elementParameter field="CLOSED_LIST" name="TRIGGER_INPUT_1" value="COMPONENT_OK"/>
+    <elementParameter field="COMPONENT_LIST" name="TRIGGER_INPUT_1:COMPONENT_LIST" value="tPrejob_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+  </node>
+  <node componentName="SnowflakeConnection" componentVersion="1" offsetLabelX="0" offsetLabelY="0" posX="64" posY="192">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBConnection_1"/>
+    <elementParameter field="TEXT" name="LABEL" value="OpenCnxSnowflakeGold"/>
+    <elementParameter field="TEXT" name="COMPONENT_NAME" value="SnowflakeConnection"/>
+    <elementParameter field="TECHNICAL" name="TACOKIT_COMPONENT_ID" value="c25vd2ZsYWtlI1Nub3dmbGFrZSNJbnB1dAConnection"/>
+    <elementParameter field="TEXT" name="VERSION" value="1"/>
+    <elementParameter field="TEXT" name="FAMILY" value="Snowflake"/>
+    <elementParameter field="CHECK" name="START" value="false"/>
+    <elementParameter field="CHECK" name="STARTABLE" value="true"/>
+    <elementParameter field="CHECK" name="SUBTREE_START" value="true"/>
+    <elementParameter field="CHECK" name="END_OF_FLOW" value="true"/>
+    <elementParameter field="TEXT" name="HELP" value="HELP"/>
+    <elementParameter field="DIRECTORY" name="IREPORT_PATH" value=""/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="CHECK" name="TSTATCATCHER_STATS" value="false"/>
+    <elementParameter field="TECHNICAL" name="PROPERTY:PROPERTY_TYPE" value="BUILT_IN"/>
+    <elementParameter field="TEXT" name="configuration.account" value="context.db_snow_ods_account"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.snowflakeAuth.authenticationType" value="BASIC"/>
+    <elementParameter field="TEXT" name="configuration.snowflakeAuth.userId" value="context.db_snow_ods_userId"/>
+    <elementParameter field="PASSWORD" name="configuration.snowflakeAuth.password" value="context.db_snow_ods_password"/>
+    <elementParameter field="TEXT" name="configuration.snowflakeAuth.keyAlias" value='""'/>
+    <elementParameter field="TEXT" name="configuration.snowflakeAuth.oauthTokenEndpoint" value='""'/>
+    <elementParameter field="TEXT" name="configuration.snowflakeAuth.clientId" value='""'/>
+    <elementParameter field="CLOSED_LIST" name="configuration.snowflakeAuth.grantType" value="CLIENT_CREDENTIALS"/>
+    <elementParameter field="TEXT" name="configuration.snowflakeAuth.oauthUsername" value='""'/>
+    <elementParameter field="TEXT" name="configuration.snowflakeAuth.scope" value='""'/>
+    <elementParameter field="TEXT" name="configuration.warehouse" value="context.db_snow_ods_warehouse"/>
+    <elementParameter field="TEXT" name="configuration.dbSchema" value='"GOLD"'/>
+    <elementParameter field="TEXT" name="configuration.database" value="context.db_snow_ods_database"/>
+    <elementParameter field="CHECK" name="configuration.shareConnection" value="false"/>
+    <elementParameter field="CHECK" name="configuration.autoCommit" value="true"/>
+    <elementParameter field="TEXT" name="configuration.jdbcParameters" value="context.db_snow_ods_jdbcparameters"/>
+    <elementParameter field="TEXT" name="configuration.loginTimeout" value="context.db_snow_ods_logintimeout"/>
+    <elementParameter field="TEXT" name="configuration.role" value="context.db_snow_ods_role"/>
+    <elementParameter field="TEXT" name="configuration.jdbcUrlSuffix" value="context.db_snow_ods_jdbcurlsuffix"/>
+    <elementParameter field="TECHNICAL" name="configuration.__version" value="-1"/>
+    <elementParameter field="TEXT" name="___TACOKIT_COMPONENT_PLUGIN_NAME___" value="snowflake"/>
+    <metadata connector="FLOW" name="tDBConnection_1">
+    </metadata>
+    <metadata connector="LOOKUP" name="LOOKUP">
+    </metadata>
+    <metadata connector="MERGE" name="MERGE">
+    </metadata>
+    <metadata connector="reject" name="reject">
+    </metadata>
+  </node>
+  <node componentName="SnowflakeRow" componentVersion="1" offsetLabelX="0" offsetLabelY="0" posX="64" posY="320">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_1"/>
+    <elementParameter field="TEXT" name="LABEL" value="TruncateGoldDimClient"/>
+    <elementParameter field="TEXT" name="COMPONENT_NAME" value="Row"/>
+    <elementParameter field="TECHNICAL" name="TACOKIT_COMPONENT_ID" value="c25vd2ZsYWtlI1Nub3dmbGFrZSNSb3c"/>
+    <elementParameter field="TEXT" name="VERSION" value="1"/>
+    <elementParameter field="TEXT" name="FAMILY" value="Snowflake"/>
+    <elementParameter field="CHECK" name="START" value="false"/>
+    <elementParameter field="CHECK" name="STARTABLE" value="true"/>
+    <elementParameter field="CHECK" name="SUBTREE_START" value="true"/>
+    <elementParameter field="CHECK" name="END_OF_FLOW" value="true"/>
+    <elementParameter field="TEXT" name="HELP" value="HELP"/>
+    <elementParameter field="DIRECTORY" name="IREPORT_PATH" value=""/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="CHECK" name="TSTATCATCHER_STATS" value="false"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.dataSet.dataStore.snowflakeAuth.authenticationType" value="BASIC"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.dataSet.dataStore.snowflakeAuth.grantType" value="CLIENT_CREDENTIALS"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.dataStore.shareConnection" value="false"/>
+    <elementParameter field="MEMO_SQL" name="configuration.sqlQuery" value='"TRUNCATE TABLE GOLD.DIM_CLIENT"'/>
+    <elementParameter field="CHECK" name="configuration.dieOnError" value="true"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.dataStore.autoCommit" value="true"/>
+    <elementParameter field="TEXT" name="configuration.dataSet.dataStore.loginTimeout" value="15"/>
+    <elementParameter field="TEXT" name="configuration.dataSet.dataStore.jdbcUrlSuffix" value=".snowflakecomputing.com"/>
+    <elementParameter field="CHECK" name="configuration.usePreparedStatement" value="false"/>
+    <elementParameter field="TEXT" name="configuration.commitEvery" value="10000"/>
+    <elementParameter field="CHECK" name="configuration.useSessionTimezone" value="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="TECHNICAL" name="configuration.dataSet.__version" value="-1"/>
+    <elementParameter field="TECHNICAL" name="configuration.dataSet.dataStore.__version" value="-1"/>
+    <elementParameter field="TEXT" name="DATASTORE_PATH" value="configuration.dataSet.dataStore"/>
+    <metadata connector="FLOW" name="tDBRow_1">
+    </metadata>
+    <metadata connector="LOOKUP" name="LOOKUP">
+    </metadata>
+    <metadata connector="MERGE" name="MERGE">
+    </metadata>
+    <metadata connector="reject" name="reject">
+      <column key="false" length="-1" name="errorCode" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="errorMessage" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tFixedFlowInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="448">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFixedFlowInput_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="AddClientAnonyme"/>
+    <elementParameter field="TEXT" name="NB_ROWS" value="1"/>
+    <elementParameter field="RADIO" name="USE_SINGLEMODE" value="true"/>
+    <elementParameter field="TABLE" name="VALUES">
+      <elementValue elementRef="SCHEMA_COLUMN" value="client_sk"/>
+      <elementValue elementRef="VALUE" value="-1L"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="ville"/>
+      <elementValue elementRef="VALUE" value='"Anonyme"'/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="segment"/>
+      <elementValue elementRef="VALUE" value='"Anonyme"'/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="consentement_marketing"/>
+      <elementValue elementRef="VALUE" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="porteur_carte"/>
+      <elementValue elementRef="VALUE" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="solde_points"/>
+      <elementValue elementRef="VALUE" value="0L"/>
+    </elementParameter>
+    <metadata connector="FLOW" name="tFixedFlowInput_1">
+      <column key="false" length="-1" name="client_sk" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="ville" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="segment" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="consentement_marketing" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="porteur_carte" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="solde_points" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="SnowflakeInput" componentVersion="1" offsetLabelX="0" offsetLabelY="0" posX="64" posY="576">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_1"/>
+    <elementParameter field="TEXT" name="LABEL" value="ReadSilverClients"/>
+    <elementParameter field="TEXT" name="COMPONENT_NAME" value="Input"/>
+    <elementParameter field="TECHNICAL" name="TACOKIT_COMPONENT_ID" value="c25vd2ZsYWtlI1Nub3dmbGFrZSNJbnB1dA"/>
+    <elementParameter field="TEXT" name="VERSION" value="1"/>
+    <elementParameter field="TEXT" name="FAMILY" value="Snowflake"/>
+    <elementParameter field="CHECK" name="START" value="false"/>
+    <elementParameter field="CHECK" name="STARTABLE" value="true"/>
+    <elementParameter field="CHECK" name="SUBTREE_START" value="true"/>
+    <elementParameter field="CHECK" name="END_OF_FLOW" value="true"/>
+    <elementParameter field="TEXT" name="HELP" value="HELP"/>
+    <elementParameter field="DIRECTORY" name="IREPORT_PATH" value=""/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="CHECK" name="TSTATCATCHER_STATS" value="false"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.dataSet.dataStore.snowflakeAuth.authenticationType" value="BASIC"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.dataSet.dataStore.snowflakeAuth.grantType" value="CLIENT_CREDENTIALS"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.dataStore.shareConnection" value="false"/>
+    <elementParameter field="TACOKIT_VALUE_SELECTION" name="configuration.dataSet.tableName" value='""'/>
+    <elementParameter field="CHECK" name="configuration.dataSet.manualQuery" value="true"/>
+    <elementParameter field="MEMO_SQL" name="configuration.dataSet.sqlQuery" value='"SELECT client_id, ville, segment, consentement_marketing FROM SILVER.CLIENTS"'/>
+    <elementParameter field="CHECK" name="configuration.dataSet.dataStore.autoCommit" value="true"/>
+    <elementParameter field="TEXT" name="configuration.dataSet.dataStore.loginTimeout" value="15"/>
+    <elementParameter field="TEXT" name="configuration.dataSet.dataStore.jdbcUrlSuffix" value=".snowflakecomputing.com"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.useUnquotedObjectIdentifiers" value="true"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.useSessionTimezone" value="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="TECHNICAL" name="configuration.dataSet.__version" value="-1"/>
+    <elementParameter field="TECHNICAL" name="configuration.dataSet.dataStore.__version" value="-1"/>
+    <elementParameter field="TEXT" name="DATASTORE_PATH" value="configuration.dataSet.dataStore"/>
+    <metadata connector="FLOW" name="tDBInput_1">
+      <column key="false" length="-1" name="client_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="ville" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="segment" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="consentement_marketing" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+    </metadata>
+    <metadata connector="LOOKUP" name="LOOKUP">
+    </metadata>
+    <metadata connector="MERGE" name="MERGE">
+    </metadata>
+    <metadata connector="reject" name="reject">
+    </metadata>
+  </node>
+  <node componentName="SnowflakeInput" componentVersion="1" offsetLabelX="0" offsetLabelY="0" posX="64" posY="704">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_2"/>
+    <elementParameter field="TEXT" name="LABEL" value="ReadSilverFidelite"/>
+    <elementParameter field="TEXT" name="COMPONENT_NAME" value="Input"/>
+    <elementParameter field="TECHNICAL" name="TACOKIT_COMPONENT_ID" value="c25vd2ZsYWtlI1Nub3dmbGFrZSNJbnB1dA"/>
+    <elementParameter field="TEXT" name="VERSION" value="1"/>
+    <elementParameter field="TEXT" name="FAMILY" value="Snowflake"/>
+    <elementParameter field="CHECK" name="START" value="false"/>
+    <elementParameter field="CHECK" name="STARTABLE" value="true"/>
+    <elementParameter field="CHECK" name="SUBTREE_START" value="true"/>
+    <elementParameter field="CHECK" name="END_OF_FLOW" value="true"/>
+    <elementParameter field="TEXT" name="HELP" value="HELP"/>
+    <elementParameter field="DIRECTORY" name="IREPORT_PATH" value=""/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="CHECK" name="TSTATCATCHER_STATS" value="false"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.dataSet.dataStore.snowflakeAuth.authenticationType" value="BASIC"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.dataSet.dataStore.snowflakeAuth.grantType" value="CLIENT_CREDENTIALS"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.dataStore.shareConnection" value="false"/>
+    <elementParameter field="TACOKIT_VALUE_SELECTION" name="configuration.dataSet.tableName" value='""'/>
+    <elementParameter field="CHECK" name="configuration.dataSet.manualQuery" value="true"/>
+    <elementParameter field="MEMO_SQL" name="configuration.dataSet.sqlQuery" value="&quot;SELECT client_id, type_evenement, points FROM SILVER.FIDELITE WHERE date_evenement &lt;= '2026-03-31'&quot;"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.dataStore.autoCommit" value="true"/>
+    <elementParameter field="TEXT" name="configuration.dataSet.dataStore.loginTimeout" value="15"/>
+    <elementParameter field="TEXT" name="configuration.dataSet.dataStore.jdbcUrlSuffix" value=".snowflakecomputing.com"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.useUnquotedObjectIdentifiers" value="true"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.useSessionTimezone" value="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="TECHNICAL" name="configuration.dataSet.__version" value="-1"/>
+    <elementParameter field="TECHNICAL" name="configuration.dataSet.dataStore.__version" value="-1"/>
+    <elementParameter field="TEXT" name="DATASTORE_PATH" value="configuration.dataSet.dataStore"/>
+    <metadata connector="FLOW" name="tDBInput_2">
+      <column key="false" length="-1" name="client_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="type_evenement" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="points" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+    </metadata>
+    <metadata connector="LOOKUP" name="LOOKUP">
+    </metadata>
+    <metadata connector="MERGE" name="MERGE">
+    </metadata>
+    <metadata connector="reject" name="reject">
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="256" posY="704">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_1"/>
+    <elementParameter field="TEXT" name="LABEL" value="MapFideliteResiliation"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <metadata connector="FLOW" name="rowFideliteFlag">
+      <column key="false" length="-1" name="client_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="resiliation" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" usefulColumn="true"/>
+      <column key="false" length="-1" name="points" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="false"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="false">
+      </varTables>
+      <outputTables sizeState="INTERMEDIATE" name="rowFideliteFlag">
+        <mapperTableEntries name="client_id" expression="rowFidelite.client_id" type="id_Long" nullable="true"/>
+        <mapperTableEntries name="resiliation" expression='"resiliation".equals(rowFidelite.type_evenement) ? 1 : 0' type="id_Integer" nullable="true"/>
+        <mapperTableEntries name="points" expression="rowFidelite.points == null ? 0L : rowFidelite.points" type="id_Long" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="rowFidelite" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="client_id" type="id_Long" nullable="true"/>
+        <mapperTableEntries name="type_evenement" type="id_String" nullable="true"/>
+        <mapperTableEntries name="points" type="id_Long" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tAggregateRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="448" posY="704">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tAggregateRow_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="AggregateFideliteParClient"/>
+    <elementParameter field="TABLE" name="GROUPBYS">
+      <elementValue elementRef="OUTPUT_COLUMN" value="client_id"/>
+      <elementValue elementRef="INPUT_COLUMN" value="client_id"/>
+    </elementParameter>
+    <elementParameter field="TABLE" name="OPERATIONS">
+      <elementValue elementRef="OUTPUT_COLUMN" value="nb_evenements"/>
+      <elementValue elementRef="FUNCTION" value="count"/>
+      <elementValue elementRef="INPUT_COLUMN" value="client_id"/>
+      <elementValue elementRef="IGNORE_NULL" value="false"/>
+      <elementValue elementRef="OUTPUT_COLUMN" value="nb_resiliations"/>
+      <elementValue elementRef="FUNCTION" value="sum"/>
+      <elementValue elementRef="INPUT_COLUMN" value="resiliation"/>
+      <elementValue elementRef="IGNORE_NULL" value="false"/>
+      <elementValue elementRef="OUTPUT_COLUMN" value="solde"/>
+      <elementValue elementRef="FUNCTION" value="sum"/>
+      <elementValue elementRef="INPUT_COLUMN" value="points"/>
+      <elementValue elementRef="IGNORE_NULL" value="false"/>
+    </elementParameter>
+    <elementParameter field="TEXT" name="LIST_DELIMITER" value='";"'/>
+    <metadata connector="FLOW" name="tAggregateRow_1">
+      <column key="false" length="-1" name="client_id" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="nb_evenements" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" usefulColumn="true"/>
+      <column key="false" length="-1" name="nb_resiliations" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" usefulColumn="true"/>
+      <column key="false" length="-1" name="solde" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="448" posY="576">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_2"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="MapDimClient"/>
+    <metadata connector="FLOW" name="rowClientsDim">
+      <column key="false" length="-1" name="client_sk" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="ville" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="segment" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="consentement_marketing" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="porteur_carte" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="solde_points" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+    </metadata>
+    <nodeData xsi:type="TalendMapper:MapperData">
+      <uiProperties shellMaximized="false"/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="false">
+      </varTables>
+      <outputTables sizeState="INTERMEDIATE" name="rowClientsDim">
+        <mapperTableEntries name="client_sk" expression="rowClients.client_id" type="id_Long" nullable="true"/>
+        <mapperTableEntries name="ville" expression="rowClients.ville" type="id_String" nullable="true"/>
+        <mapperTableEntries name="segment" expression="rowClients.segment" type="id_String" nullable="true"/>
+        <mapperTableEntries name="consentement_marketing" expression="rowClients.consentement_marketing" type="id_Boolean" nullable="true"/>
+        <mapperTableEntries name="porteur_carte" expression="rowFideliteParClient.client_id != null &amp;&amp; rowFideliteParClient.nb_evenements &gt; 0 &amp;&amp; rowFideliteParClient.nb_resiliations == 0" type="id_Boolean" nullable="true"/>
+        <mapperTableEntries name="solde_points" expression="rowFideliteParClient.solde == null ? 0L : rowFideliteParClient.solde" type="id_Long" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="rowClients" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="client_id" type="id_Long" nullable="true"/>
+        <mapperTableEntries name="ville" type="id_String" nullable="true"/>
+        <mapperTableEntries name="segment" type="id_String" nullable="true"/>
+        <mapperTableEntries name="consentement_marketing" type="id_Boolean" nullable="true"/>
+      </inputTables>
+      <inputTables sizeState="INTERMEDIATE" name="rowFideliteParClient" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="client_id" expression="rowClients.client_id" type="id_Long" nullable="true"/>
+        <mapperTableEntries name="nb_evenements" type="id_Integer" nullable="true"/>
+        <mapperTableEntries name="nb_resiliations" type="id_Integer" nullable="true"/>
+        <mapperTableEntries name="solde" type="id_Long" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tUnite" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="672" posY="512">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tUnite_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="UniteDimClient"/>
+    <metadata connector="FLOW" name="tUnite_1">
+      <column key="false" length="-1" name="client_sk" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="ville" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="segment" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="consentement_marketing" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="porteur_carte" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="solde_points" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+    </metadata>
+  </node>
+  <node componentName="SnowflakeOutput" componentVersion="1" offsetLabelX="0" offsetLabelY="0" posX="864" posY="512">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBOutput_1"/>
+    <elementParameter field="TEXT" name="LABEL" value="WriteGoldDimClient"/>
+    <elementParameter field="TEXT" name="COMPONENT_NAME" value="Output"/>
+    <elementParameter field="TECHNICAL" name="TACOKIT_COMPONENT_ID" value="c25vd2ZsYWtlI1Nub3dmbGFrZSNPdXRwdXQ"/>
+    <elementParameter field="TEXT" name="VERSION" value="1"/>
+    <elementParameter field="TEXT" name="FAMILY" value="Snowflake"/>
+    <elementParameter field="CHECK" name="START" value="false"/>
+    <elementParameter field="CHECK" name="STARTABLE" value="false"/>
+    <elementParameter field="CHECK" name="SUBTREE_START" value="false"/>
+    <elementParameter field="CHECK" name="END_OF_FLOW" value="true"/>
+    <elementParameter field="TEXT" name="HELP" value="HELP"/>
+    <elementParameter field="DIRECTORY" name="IREPORT_PATH" value=""/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="CHECK" name="TSTATCATCHER_STATS" value="false"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.dataSet.dataStore.snowflakeAuth.authenticationType" value="BASIC"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.dataSet.dataStore.snowflakeAuth.grantType" value="CLIENT_CREDENTIALS"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.dataStore.shareConnection" value="false"/>
+    <elementParameter field="TACOKIT_VALUE_SELECTION" name="configuration.dataSet.tableName" value='"DIM_CLIENT"'/>
+    <elementParameter field="CLOSED_LIST" name="configuration.snowflakeOutputCommonConfig.tableAction" value="NONE"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.snowflakeOutputCommonConfig.dataAction" value="INSERT"/>
+    <elementParameter field="CHECK" name="configuration.dieOnError" value="true"/>
+    <elementParameter field="CHECK" name="configuration.dataSet.dataStore.autoCommit" value="true"/>
+    <elementParameter field="TEXT" name="configuration.dataSet.dataStore.loginTimeout" value="15"/>
+    <elementParameter field="TEXT" name="configuration.dataSet.dataStore.jdbcUrlSuffix" value=".snowflakecomputing.com"/>
+    <elementParameter field="CHECK" name="configuration.snowflakeOutputCommonConfig.convertColumnsAndTableToUppercase" value="true"/>
+    <elementParameter field="CHECK" name="configuration.snowflakeOutputCommonConfig.useSchemaKeysForUpsert" value="true"/>
+    <elementParameter field="CHECK" name="configuration.snowflakeOutputCommonConfig.enforceDatabaseSchema" value="false"/>
+    <elementParameter field="CHECK" name="configuration.snowflakeOutputCommonConfig.usePersonalDBType" value="false"/>
+    <elementParameter field="CHECK" name="configuration.snowflakeOutputCommonConfig.useDateMapping" value="false"/>
+    <elementParameter field="CLOSED_LIST" name="configuration.snowflakeOutputCommonConfig.dateMapping" value="DATE"/>
+    <elementParameter field="CHECK" name="configuration.snowflakeOutputCommonConfig.useDBMappingFile" value="false"/>
+    <elementParameter field="CHECK" name="configuration.snowflakeOutputCommonConfig.useVectors" value="false"/>
+    <elementParameter field="CHECK" name="configuration.convertEmptyStringsToNull" value="false"/>
+    <elementParameter field="CHECK" name="configuration.useSchemaDatePattern" value="false"/>
+    <elementParameter field="CHECK" name="USE_EXISTING_CONNECTION" value="true"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="TECHNICAL" name="configuration.dataSet.__version" value="-1"/>
+    <elementParameter field="TECHNICAL" name="configuration.dataSet.dataStore.__version" value="-1"/>
+    <elementParameter field="TEXT" name="DATASTORE_PATH" value="configuration.dataSet.dataStore"/>
+    <metadata connector="FLOW" name="tDBOutput_1">
+      <column key="false" length="-1" name="client_sk" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+      <column key="false" length="-1" name="ville" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="segment" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" usefulColumn="true"/>
+      <column key="false" length="-1" name="consentement_marketing" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="porteur_carte" nullable="true" pattern="" precision="-1" sourceType="" type="id_Boolean" usefulColumn="true"/>
+      <column key="false" length="-1" name="solde_points" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" usefulColumn="true"/>
+    </metadata>
+    <metadata connector="LOOKUP" name="LOOKUP">
+    </metadata>
+    <metadata connector="MERGE" name="MERGE">
+    </metadata>
+    <metadata connector="reject" name="reject">
+    </metadata>
+  </node>
+  <node componentName="tPostjob" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="64" posY="832">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPostjob_1"/>
+    <elementParameter field="TEXT" name="LABEL" value="PostJob"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+  </node>
+  <node componentName="tJava" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="224" posY="832">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tJava_1"/>
+    <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
+    <elementParameter field="TEXT" name="LABEL" value="LogJobSummary"/>
+    <elementParameter field="MEMO_JAVA" name="CODE" value='System.out.println("[J_55_GOLD_DIM_CLIENT] clients : " + globalMap.get("tDBOutput_1_NB_LINE"));'/>
+  </node>
+  <node componentName="SnowflakeClose" componentVersion="1" offsetLabelX="0" offsetLabelY="0" posX="384" posY="832">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBClose_1"/>
+    <elementParameter field="TEXT" name="LABEL" value="CloseCnxSnowflakeGold"/>
+    <elementParameter field="TEXT" name="COMPONENT_NAME" value="SnowflakeClose"/>
+    <elementParameter field="TECHNICAL" name="TACOKIT_COMPONENT_ID" value="c25vd2ZsYWtlI1Nub3dmbGFrZSNJbnB1dAClose"/>
+    <elementParameter field="TEXT" name="VERSION" value="1"/>
+    <elementParameter field="TEXT" name="FAMILY" value="Snowflake"/>
+    <elementParameter field="CHECK" name="START" value="false"/>
+    <elementParameter field="CHECK" name="STARTABLE" value="true"/>
+    <elementParameter field="CHECK" name="SUBTREE_START" value="true"/>
+    <elementParameter field="CHECK" name="END_OF_FLOW" value="true"/>
+    <elementParameter field="TEXT" name="HELP" value="HELP"/>
+    <elementParameter field="DIRECTORY" name="IREPORT_PATH" value=""/>
+    <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value=""/>
+    <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
+    <elementParameter field="CHECK" name="TSTATCATCHER_STATS" value="false"/>
+    <elementParameter field="COMPONENT_LIST" name="CONNECTION" value="tDBConnection_1"/>
+    <elementParameter field="TECHNICAL" name="configuration.__version" value="-1"/>
+    <elementParameter field="TEXT" name="___TACOKIT_COMPONENT_PLUGIN_NAME___" value="snowflake"/>
+    <metadata connector="FLOW" name="tDBClose_1">
+    </metadata>
+    <metadata connector="LOOKUP" name="LOOKUP">
+    </metadata>
+    <metadata connector="MERGE" name="MERGE">
+    </metadata>
+    <metadata connector="reject" name="reject">
+    </metadata>
+  </node>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tPrejob_1" offsetLabelX="0" offsetLabelY="0" source="tPrejob_1" target="JL_LOAD_CONTEXT_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="COMPONENT_OK_1"/>
+  </connection>
+  <connection connectorName="TRIGGER_OUTPUT_1" label="OnComponentOk (TRIGGER_OUTPUT_1)" lineStyle="3" metaname="JL_LOAD_CONTEXT_1" offsetLabelX="0" offsetLabelY="0" source="JL_LOAD_CONTEXT_1" target="tDBConnection_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="TRIGGER_OUTPUT_1_2"/>
+  </connection>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tDBConnection_1" offsetLabelX="0" offsetLabelY="0" source="tDBConnection_1" target="tDBRow_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="SUBJOB_OK_3"/>
+  </connection>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tDBRow_1" offsetLabelX="0" offsetLabelY="0" source="tDBRow_1" target="tFixedFlowInput_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="SUBJOB_OK_4"/>
+  </connection>
+  <connection connectorName="FLOW" label="rowFidelite" lineStyle="0" metaname="tDBInput_2" offsetLabelX="0" offsetLabelY="0" source="tDBInput_2" target="tMap_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="rowFidelite"/>
+  </connection>
+  <connection connectorName="FLOW" label="rowFideliteFlag" lineStyle="0" metaname="rowFideliteFlag" offsetLabelX="0" offsetLabelY="0" source="tMap_1" target="tAggregateRow_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="rowFideliteFlag"/>
+  </connection>
+  <connection connectorName="FLOW" label="rowClients" lineStyle="0" metaname="tDBInput_1" offsetLabelX="0" offsetLabelY="0" source="tDBInput_1" target="tMap_2">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="rowClients"/>
+  </connection>
+  <connection connectorName="FLOW" label="rowFideliteParClient" lineStyle="8" metaname="tAggregateRow_1" offsetLabelX="0" offsetLabelY="0" source="tAggregateRow_1" target="tMap_2">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="rowFideliteParClient"/>
+  </connection>
+  <connection connectorName="FLOW" label="rowClientAnonyme" lineStyle="10" metaname="tFixedFlowInput_1" offsetLabelX="0" offsetLabelY="0" source="tFixedFlowInput_1" target="tUnite_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="rowClientAnonyme"/>
+  </connection>
+  <connection connectorName="FLOW" label="rowClientsDim" lineStyle="10" metaname="rowClientsDim" offsetLabelX="0" offsetLabelY="0" source="tMap_2" target="tUnite_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="rowClientsDim"/>
+  </connection>
+  <connection connectorName="FLOW" label="rowDimClient" lineStyle="0" metaname="tUnite_1" offsetLabelX="0" offsetLabelY="0" source="tUnite_1" target="tDBOutput_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="rowDimClient"/>
+  </connection>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tPostjob_1" offsetLabelX="0" offsetLabelY="0" source="tPostjob_1" target="tJava_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="COMPONENT_OK_12"/>
+  </connection>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tJava_1" offsetLabelX="0" offsetLabelY="0" source="tJava_1" target="tDBClose_1">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="COMPONENT_OK_13"/>
+  </connection>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPrejob_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="JL_LOAD_CONTEXT_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBConnection_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFixedFlowInput_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+  <subjob>
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tPostjob_1"/>
+    <elementParameter field="COLOR" name="SUBJOB_TITLE_COLOR" value="160;190;240"/>
+    <elementParameter field="COLOR" name="SUBJOB_COLOR" value="220;220;250"/>
+  </subjob>
+</talendfile:ProcessType>
