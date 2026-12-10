@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ContextType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:id="_slL5sPTgEfG9-5W_wD-ccQ" confirmationNeeded="false" hide="false" name="Default">
+  <contextParameter xmi:id="_slL5sfTgEfG9-5W_wD-ccQ" comment="" name="execution_id" prompt="execution_id?" promptNeeded="false" repositoryContextId="built-in" type="id_Long" value=""/>
+</talendfile:ContextType>
